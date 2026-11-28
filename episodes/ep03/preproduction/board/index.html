@@ -1,0 +1,434 @@
+<title>لوحة قصة الحلقة ٠٣</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Aref+Ruqaa:wght@700&display=swap">
+<style>
+/* Layout: a dark investigation dossier — shot cards stacked down the page, each a 9:16 still beside its production sheet. */
+:root {
+  --navy: #1E252C; --coal: #15191D; --brick: #B53539; --ivory: #EAE4D6; --warm: #A19B90;
+  --card: #20282f; --line: #323c45; --muted: #9aa1a6; --ink-hand: #8ea6cf; --ok: #6f9a78; --warn: #c98f3d;
+  --display: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  --body: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --hand: 'Aref Ruqaa', 'Times New Roman', serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--coal); color: var(--ivory); font-family: var(--body); font-size: 15px; line-height: 1.7; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; text-wrap: balance; margin: 0; line-height: 1.3; }
+a { color: var(--ivory); text-decoration-color: var(--brick); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--brick); outline-offset: 2px; }
+.mono { font-variant-numeric: tabular-nums; }
+
+/* hero */
+.hero { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 40px); background: var(--navy); border-bottom: 1px solid var(--line); }
+.hero .wrap { padding-block: 0 32px; display: grid; gap: 18px; }
+.stamp { display: inline-block; border: 3px double var(--brick); color: var(--brick); font-family: var(--display); font-weight: 800; padding: 2px 14px; transform: rotate(-2deg); letter-spacing: .02em; justify-self: start; }
+.hero h1 { font-size: clamp(30px, 5vw, 52px); }
+.hero p { margin: 0; max-width: 68ch; color: #d4cec2; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 13px; border: 1px solid var(--line); padding: 2px 10px; border-radius: 3px; color: var(--muted); }
+.chip b { color: var(--ivory); font-weight: 600; }
+
+/* filmstrip */
+.strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin-top: 28px; }
+.strip a { display: grid; gap: 4px; text-decoration: none; font-size: 12px; color: var(--muted); }
+.strip img { width: 100%; aspect-ratio: 9/16; object-fit: cover; border: 1px solid var(--line); }
+.strip a:hover img { border-color: var(--brick); }
+
+section { margin-top: 56px; }
+section > h2 { font-size: 28px; display: flex; gap: 12px; align-items: baseline; }
+section > h2 small { font-family: var(--body); font-size: 14px; font-weight: 500; color: var(--muted); }
+.lede { color: #cfc9bd; max-width: 72ch; margin: 8px 0 20px; }
+
+/* direction */
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.note { background: var(--card); border: 1px solid var(--line); padding: 18px; min-width: 0; }
+.note h3 { font-size: 18px; margin-bottom: 6px; }
+.note p, .note ul { margin: 0; color: #d4cec2; }
+.note ul { padding-inline-start: 18px; }
+.hand { font-family: var(--hand); color: var(--ink-hand); font-size: 22px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.sw { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.sw i { display: block; width: 64px; height: 40px; border: 1px solid var(--line); }
+
+/* fact check */
+.facts { display: grid; gap: 10px; }
+.fact { display: grid; grid-template-columns: 120px 1fr; gap: 14px; background: var(--card); border: 1px solid var(--line); border-inline-start: 4px solid var(--line); padding: 14px 16px; }
+.fact.ok { border-inline-start-color: var(--ok); }
+.fact.warn { border-inline-start-color: var(--warn); }
+.fact.interp { border-inline-start-color: var(--brick); }
+.fact .tag { font-family: var(--display); font-weight: 800; font-size: 14px; }
+.fact.ok .tag { color: var(--ok); } .fact.warn .tag { color: var(--warn); } .fact.interp .tag { color: #e07b7e; }
+.fact q { font-family: var(--display); font-weight: 600; quotes: '«' '»'; }
+.fact p { margin: 4px 0 0; color: #cfc9bd; }
+@media (max-width: 560px) { .fact { grid-template-columns: 1fr; gap: 4px; } }
+
+/* shots */
+.shot { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 24px; padding-block: 28px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+.shot figure { margin: 0; display: grid; gap: 8px; align-content: start; }
+.shot figure img { width: 100%; aspect-ratio: 9/16; object-fit: cover; border: 1px solid var(--line); background: var(--navy); }
+.shot figcaption { font-size: 12px; color: var(--muted); }
+.shot-head { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: baseline; }
+.shot-id { font-family: var(--display); font-weight: 800; background: var(--brick); color: var(--ivory); padding: 0 10px; }
+.shot-head h3 { font-size: 22px; }
+.tc { color: var(--muted); font-size: 13px; }
+.vo { font-family: var(--display); font-weight: 600; font-size: 19px; margin: 10px 0 14px; padding: 10px 14px; background: var(--navy); border-inline-start: 3px solid var(--warm); }
+.sheet { display: grid; grid-template-columns: 150px 1fr; border-top: 1px solid var(--line); min-width: 0; }
+.sheet dt, .sheet dd { margin: 0; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.sheet dt { color: var(--muted); font-size: 13px; padding-inline-end: 10px; }
+.sheet dd { color: #e4ded2; min-width: 0; }
+.body-col { min-width: 0; }
+@media (max-width: 720px) {
+  .shot { grid-template-columns: 1fr; }
+  .shot figure { max-width: 320px; }
+  .sheet { grid-template-columns: 1fr; }
+  .sheet dt { border-bottom: 0; padding-bottom: 0; }
+}
+
+/* assets */
+.assets { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.asset { background: var(--card); border: 1px solid var(--line); display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.asset img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #242a31; }
+.asset .ic { aspect-ratio: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 40px; background: #242a31; }
+.asset .ic img { aspect-ratio: 1; background: none; }
+.asset .b { padding: 12px 14px; display: grid; gap: 4px; font-size: 13px; align-content: start; }
+.asset h3 { font-size: 16px; font-family: var(--body); font-weight: 600; direction: ltr; text-align: right; }
+.asset .row { color: #d4cec2; }
+.asset .row span { color: var(--muted); }
+.lic { display: inline-block; font-size: 12px; border: 1px solid var(--ok); color: var(--ok); padding: 0 6px; }
+.lic.own { border-color: var(--warm); color: var(--warm); }
+.group-h { margin: 28px 0 12px; font-size: 18px; color: var(--warm); font-family: var(--display); }
+
+/* type specimen */
+.type { display: grid; gap: 14px; }
+.spec { background: var(--card); border: 1px solid var(--line); padding: 16px 18px; display: grid; gap: 4px; }
+.spec .s1 { font-family: var(--display); font-weight: 800; font-size: 44px; line-height: 1.2; }
+.spec .s2 { font-family: var(--body); font-weight: 600; font-size: 24px; }
+.spec .s3 { font-family: var(--hand); font-size: 36px; color: var(--ink-hand); }
+.spec small { color: var(--muted); }
+
+/* plan */
+.steps { display: grid; gap: 10px; counter-reset: s; }
+.step { background: var(--card); border: 1px solid var(--line); padding: 14px 16px; display: grid; grid-template-columns: 36px 1fr; gap: 12px; }
+.step::before { counter-increment: s; content: counter(s, arabic-indic); font-family: var(--display); font-weight: 800; font-size: 22px; color: var(--brick); }
+.step p { margin: 2px 0 0; color: #cfc9bd; }
+.gate { margin-top: 56px; background: var(--navy); border: 2px solid var(--brick); padding: 22px; display: grid; gap: 10px; }
+.gate h2 { font-size: 24px; }
+.gate ul { margin: 0; padding-inline-start: 20px; color: #d4cec2; }
+.gate .go { font-family: var(--display); font-weight: 800; font-size: 26px; color: var(--ivory); }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px; }
+th, td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; }
+@media (prefers-reduced-motion: no-preference) { .strip img { transition: border-color .15s; } }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="stamp">ما قبل الإنتاج · بانتظار الموافقة</span>
+    <h1>جندي على الحدود الرقمية — الحلقة ٠٣: هاشتاق النقاب</h1>
+    <p>لوحة القصة الكاملة للحلقة: ١٧ إطارًا ثابتًا مصوّرًا من مشاهد ثلاثية الأبعاد حقيقية (نماذج وخامات وإضاءة)، ومكتبة الأصول بتراخيصها، ومراجعة الحقائق، وخطة الكاميرا والانتقالات والإنتاج. لا يوجد أي تحريك أو فيديو بعد.</p>
+    <div class="meta">
+      <span class="chip">المدة <b class="mono">٦٠ ث</b></span>
+      <span class="chip">الأبعاد <b class="mono">1080×1920 · 9:16</b></span>
+      <span class="chip">المعدل <b class="mono">30fps · 1800 إطار</b></span>
+      <span class="chip">التصدير <b>MP4 بدون صوت</b></span>
+      <span class="chip">الحالة <b>لم يبدأ التنفيذ</b></span>
+    </div>
+    <nav class="strip" id="strip" aria-label="الإطارات"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="direction">
+  <h2>الاتجاه الإبداعي <small>الفكرة الموحِّدة للحلقة</small></h2>
+  <p class="lede">الخيط الأحمر في الهوية هو خيط ربط الأدلة. في هذه الحلقة نجعله أيضًا الرابط بين الأب وبنته: يظهر بين يديهما في المشهد الأول، يُشدّ وتنقطع أليافه في مشهد «الفجوة»، ثم يتحوّل إلى خيوط الانتشار التي تخرج من الجوال في مشهد «دورنا». بهذا يرى المشاهد بعينه أن كل تفاعل يشد الخيط نفسه.</p>
+  <div class="cols">
+    <div class="note"><h3>ثلاثة عوالم بصرية</h3><ul><li><b>اللوحة</b>: لوحة التحقيق الداكنة، قصاصات وورق ودبابيس (الخطاف، الأب، الهدف).</li><li><b>المكتب</b>: سطح عمل مادي تحت إضاءة مركّزة مع مجسمات حقيقية (العدسة، الإطار، اللوح، الجوالات، الأصيص).</li><li><b>الشاشة</b>: واجهة منصة محايدة غير تجارية داخل جوال ثلاثي الأبعاد.</li></ul></div>
+    <div class="note"><h3>الاستعارات</h3><ul><li>العدسة المكبّرة = التحقيق في الهاشتاق.</li><li>منظار التصويب ينزلق من النقاب إلى الأب = المستهدف الحقيقي.</li><li>أصيص وتربة وبطاقات منشورات مغروسة = «الغرس الفكري» حرفيًا.</li><li>صينية شتلات فيها بيوت ورقية = المجتمع الذي تُزرع فيه الأفكار.</li></ul></div>
+    <div class="note"><h3>الهوية البصرية</h3><p>المصدر المعتمد: ثيم «مبادرة جندي على الحدود الرقمية» (لم أجد CLAUDE.md أو حلقات سابقة في المستودع). لا أصفر. الشماغ الأحمر للأب يخرج من لوحة الألوان نفسها (أحمر قرميدي + عاجي).</p>
+      <div class="swatches">
+        <span class="sw"><i style="background:#1E252C"></i>#1E252C</span>
+        <span class="sw"><i style="background:#15191D"></i>#15191D</span>
+        <span class="sw"><i style="background:#B53539"></i>#B53539</span>
+        <span class="sw"><i style="background:#EAE4D6"></i>#EAE4D6</span>
+        <span class="sw"><i style="background:#A19B90"></i>#A19B90</span>
+        <span class="sw"><i style="background:#7B3435"></i>الخيط #7B3435</span>
+        <span class="sw"><i style="background:#CBC9BE"></i>الورق #CBC9BE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="facts">
+  <h2>مراجعة الحقائق <small>لم أعدّل النص — هذه علامات لمراجعتك</small></h2>
+  <p class="lede">فرّقت بين ما هو موثّق وما هو قراءة تحليلية. الإطارات التي تعرض قراءة تحليلية تحمل وسمًا مرئيًا («كأنه»، «قراءة تحليلية») حتى لا تظهر النوايا كحقائق مثبتة.</p>
+  <div class="facts" id="factList"></div>
+</section>
+
+<section id="storyboard">
+  <h2>لوحة القصة <small>١٦ لقطة + خاتمة اختيارية</small></h2>
+  <p class="lede">كل إطار هنا صورة ثابتة مصوّرة من مشهد ثلاثي الأبعاد فعلي بالأصول المختارة، لا رسم تقريبي. النصوص الظاهرة على الإطارات هي الطباعة الحركية المقترحة. الحركة والانتقالات موصوفة في جدول كل لقطة.</p>
+  <div id="shots"></div>
+</section>
+
+<section id="assets">
+  <h2>مكتبة الأصول <small>كلها مُنزّلة ومُتحقق منها ومستخدمة في الإطارات</small></h2>
+  <p class="lede">جميع الأصول الخارجية بترخيص CC0 أو MIT أو OFL، فلا قيود على الاستخدام التجاري. الأصول المصنوعة داخليًا موضحة بسبب صنعها.</p>
+  <div id="assetGroups"></div>
+</section>
+
+<section id="type">
+  <h2>الطباعة العربية</h2>
+  <p class="lede">كل النصوص في الإطارات مرسومة بمحرّك المتصفح مع تشكيل الحروف واتجاه RTL، وتحققتُ بصريًا من اتصال الحروف في كل إطار. الحد الأدنى للعناوين على الشاشة ٦٤px وللنص الثانوي ٤٤px على دقة 1080 حتى تُقرأ على الجوال.</p>
+  <div class="type">
+    <div class="spec"><span class="s1">المستهدف… الأب</span><small>Cairo 800 · العناوين الحركية · عاجي #EAE4D6 مع ظل ناعم وتعتيم سفلي</small></div>
+    <div class="spec"><span class="s2">ويحمي حق المرأة في العمل</span><small>IBM Plex Sans Arabic 600 · السطر الثانوي ونصوص الوثائق · وردي عاجي #E8C3BF للسطر الثاني</small></div>
+    <div class="spec"><span class="s3">طيب… وش يبون؟</span><small>Aref Ruqaa 700 · الملاحظات اليدوية · حبر أزرق #344B71 أو قلم أحمر #9E2F2C</small></div>
+  </div>
+</section>
+
+<section id="plan">
+  <h2>خطة الإنتاج <small>تبدأ فقط بعد «ابدأ التنفيذ»</small></h2>
+  <div class="cols" style="margin-bottom:16px">
+    <div class="note"><h3>البيئة الحالية</h3><ul><li>غير مثبت: Remotion، Blender، Faster-Whisper. لم أثبّت شيئًا منها قبل موافقتك.</li><li>متوفر: Node 22، FFmpeg، Chromium + Playwright، Three.js (منصة الإطارات الثابتة).</li><li>لم تصلني فيديوهات مرجعية ولا تسجيل صوتي في الجلسة.</li></ul></div>
+    <div class="note"><h3>المعمارية المقترحة</h3><ul><li>مشروع Remotion داخل <code>episodes/ep03</code> مع <code>@remotion/three</code> و React Three Fiber.</li><li>نفس النماذج والخامات والإضاءة المستخدمة هنا، فالإطار المعتمد يُنقل كما هو.</li><li>كل حركة دالة في <code>useCurrentFrame()</code> فقط، وكل عشوائية ببذرة ثابتة.</li></ul></div>
+  </div>
+  <div class="steps">
+    <div class="step"><div><b>التثبيت والهيكل</b><p>Remotion + R3F + drei + postprocessing بإصدارات مثبّتة؛ تكوين 1800 إطار؛ سلسلة مشاهد بـ <code>&lt;Series&gt;</code> حسب الأزمنة أعلاه.</p></div></div>
+    <div class="step"><div><b>التزامن مع الصوت</b><p>إن أرسلت التسجيل: Faster-Whisper لتوقيت الكلمات وضبط نقاط الضرب (الختم، التمزق، الكلمات المفتاحية). الصوت لا يدخل الملف النهائي.</p></div></div>
+    <div class="step"><div><b>بناء العوالم</b><p>اللوحة، المكتب، الشاشة كمكوّنات قابلة لإعادة الاستخدام؛ كاميرا واحدة متصلة داخل كل عالم بمفاتيح منحنيات ease.</p></div></div>
+    <div class="step"><div><b>التحريك</b><p>سقوط الورق واستقراره ثم التثبيت بالدبوس، رسم الخيط مع القصة، ختم بضغطة واهتزاز، تمزق الصورة، نمو الشتلة، انتشار الخيوط، طباعة حركية مقطعية.</p></div></div>
+    <div class="step"><div><b>المؤثرات</b><p>عمق ميدان، ضبابية حركة على الحركات السريعة، حبيبات فيلم، تعتيم أطراف ≤٢٠٪، ضوء انتباه ضيّق.</p></div></div>
+    <div class="step"><div><b>المراجعة والجودة</b><p>تصدير إطارات اختبار عند كل نقطة انتقال، فحص بصري لاتصال الحروف والقص والتداخل، ثم التصدير النهائي H.264 بدون صوت والتحقق بـ ffprobe (المدة، الأبعاد، المعدل، عدم وجود مسار صوت).</p></div></div>
+  </div>
+</section>
+
+<section class="gate" id="approval">
+  <h2>ما يحتاج قرارك قبل التنفيذ</h2>
+  <ul>
+    <li>اعتماد الفكرة الموحِّدة (الخيط الأحمر بين الأب وبنته) وتصميم القصاصة: ثوب عاجي، شماغ أحمر، عقال أسود.</li>
+    <li>عبارة «يحميه النظام» في المشهد الثاني: هل لديك مرجع رسمي محدد؟ وإلا فاقتراحي ترك خانة المرجع فارغة على الوثيقة.</li>
+    <li>الاسم الدقيق للهاشتاق كما يظهر في المنصة، وهل تريد إخفاء الأرقام في واجهة الهاشتاق (الأرقام الحالية توضيحية).</li>
+    <li>الخاتمة: هل تُضاف بطاقة «المبادرة + منصة معيار» داخل آخر ثانية، أم تمدد الحلقة، أم تُحذف لتبقى ٦٠ ثانية تامة؟</li>
+    <li>أي إطار أو أصل تريد تعديله أو استبداله.</li>
+  </ul>
+  <p class="go">لن أبدأ التحريك أو التصدير إلا بعد عبارة: «ابدأ التنفيذ»</p>
+</section>
+
+</main>
+
+<script>
+const FACTS = [
+  ['ok','موثّق', 'والنظام يلزم الرجل بالنفقة', 'نظام الأحوال الشخصية (المرسوم الملكي م/73 لعام 1443هـ) يوجب نفقة الزوجة على زوجها ونفقة الأولاد على أبيهم. أرقام المواد تختلف بين الشروح المنشورة، لذلك لم أكتب رقم مادة على الوثيقة؛ تُطابق مع النص الرسمي في هيئة الخبراء قبل الإنتاج.'],
+  ['ok','موثّق', 'ويحمي حق المرأة في العمل', 'نظام العمل، المادة ٣ بعد تعديلها بالمرسوم م/134 (1440هـ): المواطنون متساوون في حق العمل دون تمييز على أساس الجنس، بما في ذلك التوظيف والإعلان عن الوظائف. يظهر على الوثيقة كـ «نظام العمل — المادة ٣».'],
+  ['warn','يحتاج مرجعًا', 'النقاب عندنا اختيار شخصي يحميه النظام', 'الشق الأول مدعوم: لا يوجد نص نظامي يُلزم به، والمصادر تصف تخفيف قواعد اللباس منذ 2019. أما «يحميه النظام» بمعنى نص صريح يحمي هذا الاختيار، فلم أجد له مادة محددة. على الوثيقة وضعتُ «المرجع: قيد التحقق» وملاحظة يدوية «مرجع؟» إلى أن ترسل المرجع أو تقرر.'],
+  ['ok','نظرية معروفة', 'نظرية «الغرس الفكري»', 'نظرية جورج جيربنر (Cultivation Theory، جامعة بنسلفانيا، من أواخر الستينيات) وأصلها دراسة أثر التلفزيون؛ تطبيقها على المنصات امتداد بحثي لاحق. لذلك يبدأ المشهد بتلفاز قديم قبل الجوالات. ملاحظة: للنظرية انتقادات أكاديمية معروفة.'],
+  ['interp','قراءة تحليلية', 'المستهدف كأنه الأب، مو النقاب', 'تفسير لنية الحملة. النص نفسه يستخدم «كأنه»، والختم في الإطار يحمل «كأنه الأب» تحت كلمة «المستهدف».'],
+  ['interp','قراءة تحليلية', 'الهدف فجوة… عشان تتفكك الأسرة وتصير البنت أسهل للاستغلال', 'هذه فرضية عن النوايا وليست حقيقة موثقة. أضفت بطاقة «قراءة تحليلية» على اللوحة في بداية المشهد الرابع. الحسابات في الإطارات وهمية بلا أسماء حقيقية.'],
+  ['warn','عام ومقبول', 'كل رد واقتباس وتفاعل يرفع الهاشتاق', 'المنصات ترتب المحتوى وتصنّف المتداول بناءً على التفاعل، وهذا متداول على نطاق واسع، لكني لم أتحقق من مصدر رسمي لمنصة بعينها خلال هذه الجلسة. الواجهة في الإطارات محايدة ولا تقلّد منصة حقيقية.'],
+];
+const SHOTS = [
+ {id:'H1', t:'الخطاف', tc:'00:00–00:03 · 0–90', vo:'تبون تعرفون وش سالفة هاشتاق النقاب؟',
+  concept:'لقطة ماكرو لمكتب تحقيق: جوال مقلوب على ظهره يعرض الهاشتاق في المتداول، وعدسة مكبّرة حقيقية تنكسر خلالها الكلمة. الخطاف مرتبط بالموضوع مباشرة: نحن نفحص هذا الهاشتاق.',
+  assets:'magnifying_glass_01، round_spectacles، الجوال الإجرائي، denim_fabric_06، ورق Paper002، HDRI studio_kontrast_04',
+  comp:'الجوال في الوسط مائل ٣°، العدسة تحوم فوق صف الهاشتاق، النظارة وورقة «ملف ٠٣» في الأمام خارج التركيز، ظل العدسة يقع على الشاشة.',
+  angle:'من الأعلى بميل ~٧٠° (زاوية علوية تحقيقية).', cam:'دفع بطيء نحو العدسة (dolly-in ٨٪) مع دوران خفيف ٢°، ثم تسارع عند نهاية اللقطة.',
+  obj:'العدسة تنزلق من أعلى الشاشة إلى صف الهاشتاق وتستقر؛ أرقام المنشورات تتصاعد؛ انعكاس ضوء ينساب على زجاج العدسة.',
+  type:'«تبون تعرفون» صغير ثم «وش سالفة الهاشتاق؟» Cairo 800 يظهر كلمة بكلمة مع ضبابية حركة.',
+  light:'ضوء علوي بارد مركّز (spot) مع حافة زرقاء من الجانب؛ ظلال ناعمة حقيقية للعدسة.',
+  mat:'زجاج بانكسار حقيقي (transmission)، ألمنيوم الجوال، قماش المكتب.', tech:'3D حقيقي + واجهة 2D على الشاشة + طباعة حركية.',
+  trans:'دخول الكاميرا عبر زجاج العدسة: الانكسار يتضخّم ويتحول إلى لوحة التحقيق (glass push-through).', purpose:'تحديد الموضوع ونبرة التحقيق في أول ثلاث ثوانٍ.'},
+ {id:'H2', t:'النقاط واحدة واحدة', tc:'00:03–00:05 · 90–150', vo:'خذوا معي هالنقاط وحدة وحدة.',
+  concept:'خمس بطاقات أدلة مرقّمة ١–٥ على اللوحة، كل بطاقة عنوان مشهد، مربوطة بالخيط الأحمر بالترتيب: خريطة الحلقة كلها.',
+  assets:'بطاقات الأدلة (داخلي)، الدبابيس المعدنية، الخيط القطني، Cork004 المعدّل',
+  comp:'البطاقات في مسار متعرّج يهبط قطريًا داخل العمق، البطاقة ١ في التركيز، الباقي يتلاشى خارج العمق.',
+  angle:'زاوية جانبية مائلة ٣٥° على سطح اللوحة.', cam:'حركة تتبع (truck) على طول الخيط من ٥ إلى ١ مع rack focus.',
+  obj:'البطاقات تسقط وتستقر بالتتابع ثم تُثبّت؛ الخيط يُرسم بين الدبابيس.',
+  type:'«خذوا معي هالنقاط» ثم «وحدة… وحدة» بإيقاع البطاقات.', light:'مفتاح علوي بارد مع سقوط ضوء على البطاقة ١ فقط.',
+  mat:'ورق رمادي دافئ بحبيبات، معدن الدبابيس، خيط قطني.', tech:'2.5D/3D مع عمق ميدان حقيقي.',
+  trans:'الكاميرا تغطس في البطاقة ١ فيتحول سطحها إلى مساحة المشهد الأول.', purpose:'وعد بنية واضحة للمشاهد وتقليل الإرباك.'},
+ {id:'S1A', t:'الأب والبنت ١', tc:'00:05–00:08.5 · 150–255', vo:'لاحظوا إن المستهدف…',
+  concept:'قصاصتان على اللوحة: امرأة بالنقاب، وأب بالثوب والشماغ يمسك يد بنته. منظار تصويب بالقلم الأحمر على شريحة شفافة يقف أولًا على النقاب.',
+  assets:'قصاصة الأب والبنت (داخلي)، قصاصة النقاب (داخلي)، منظار التصويب، Paper002/Paper005',
+  comp:'النقاب أسفل اليمين، الأب أعلى اليسار، خيط قطري يربطهما ويقود العين.',
+  angle:'مواجهة مع ميل خفيف.', cam:'ثبات شبه تام مع انجراف بطيء نحو النقاب.',
+  obj:'المنظار يرتعش قليلًا ثم يثبت على النقاب.', type:'«لاحظوا…» صغير أسفل الإطار.',
+  light:'ضوء انتباه ضيق على النقاب، بقية اللوحة أغمق.', mat:'ورق مقصوص بحواف حقيقية، شريحة أسيتات.', tech:'2.5D + parallax بين الطبقات.',
+  trans:'المنظار ينزلق على مسار الخيط إلى الأب (whip مع ضبابية حركة).', purpose:'إعداد التوقع الخاطئ قبل كسره.'},
+ {id:'S1B', t:'الأب والبنت ٢', tc:'00:08.5–00:12 · 255–360', vo:'…كأنه الأب، مو النقاب.',
+  concept:'المنظار يقفل على رأس الأب (دائرة ثانية)، وختم «المستهدف — كأنه الأب» يُضرب على ورقة ممزقة تحته.',
+  assets:'نفس قصاصة الأب، الختم المطاطي (داخلي)، ورقة ممزقة',
+  comp:'الأب يملأ ثلثي الإطار، البنت في الثلث الأيسر، الختم أسفلًا.', angle:'مواجهة أقرب.',
+  cam:'push-in بعد القفل + هزة صغيرة لحظة الختم.', obj:'الختم ينزل بتصغير ودوران ثم يترك حبرًا متكتلًا.',
+  type:'«المستهدف… الأب» كبير، «مو النقاب» أصغر.', light:'نفس المفتاح البارد مع تعتيم أكبر للأطراف.',
+  mat:'حبر ختم بطريقة multiply، ورق مقوى رمادي خلف الأب.', tech:'2.5D + ختم + match move للمنظار.',
+  trans:'الكاميرا تتراجع ويتبيّن أن صورة الأب والبنت داخل برواز على مكتب (تغيير عالم بمطابقة الشكل).', purpose:'إيصال فكرة «المستهدف الأب» بصريًا مع إبقاء «كأنه».'},
+ {id:'S1C', t:'أمانها وفخرها', tc:'00:12–00:17 · 360–510', vo:'والكل يعرف إن الأب السعودي علاقته ببنته قوية؛ هو أمانها ومصدر فخرها.',
+  concept:'برواز حقيقي على المكتب فيه الصورة نفسها بإضاءة غروب دافئة، ونظارة الأب بجانبه، وملاحظات يدوية «أمانها» و«مصدر فخرها» مربوطة بالخيط.',
+  assets:'standing_picture_frame_01 (الصورة مستبدلة)، round_spectacles، الخيط، ملاحظات Paper002',
+  comp:'البرواز يسار-وسط، النظارة أمامية يمين، الملاحظات في المقدمة خارج التركيز.', angle:'مستوى منخفض على المكتب.',
+  cam:'دوران قوسي بطيء (arc ١٥°) حول البرواز.', obj:'الخيط يلتف بين الملاحظتين؛ ضوء الغروب يتسع.',
+  type:'«هو أمانها» Cairo، «ومصدر فخرها» بلون دافئ.', light:'لحظة إيجابية: ضوء كهرماني دافئ رئيسي مع حافة باردة خفيفة.',
+  mat:'خشب البرواز، زجاج رقيق، صورة مطبوعة بحبيبات.', tech:'3D حقيقي + صورة كولاج.',
+  trans:'الكاميرا تنزل إلى سطح المكتب ويدخل اللوح بالوثيقة من الجانب (مكتب متصل).', purpose:'بناء القيمة العاطفية التي ستُهدَّد لاحقًا.'},
+ {id:'S2A', t:'الواقع ١', tc:'00:17–00:21.5 · 510–645', vo:'النقاب عندنا اختيار شخصي يحميه النظام،',
+  concept:'لوح ورق حقيقي عليه وثيقة «الواقع» بثلاث نقاط. العدسة فوق النقطة ١ ودائرة حمراء حول «اختيار شخصي» وملاحظة «مرجع؟».',
+  assets:'clipboard، magnifying_glass_01، قصاصة النقاب، Paper002',
+  comp:'الوثيقة تملأ الإطار من الأعلى، العدسة تكبّر البند الأول.', angle:'علوي.',
+  cam:'tilt بطيء من العنوان إلى البند ١.', obj:'الدائرة الحمراء تُرسم باليد؛ العدسة تستقر.',
+  type:'«النقاب عندنا…» صغير ثم «اختيار شخصي».', light:'مفتاح علوي أبيض محايد (طابع «حقائق»).',
+  mat:'ورق وثيقة، خشب صلب للوح، معدن المشبك.', tech:'3D + وثيقة نصية مرسومة.',
+  trans:'dolly منخفض متصل على الورقة نحو البندين ٢ و٣.', purpose:'عرض الواقع النظامي بنبرة موضوعية.'},
+ {id:'S2B', t:'الواقع ٢', tc:'00:21.5–00:27 · 645–810', vo:'والنظام يلزم الرجل بالنفقة ويحمي حق المرأة في العمل.',
+  concept:'لقطة منخفضة على سطح الورقة: ختم «مُلزِم» على بند النفقة، وتظليل أحمر على «حق للمرأة دون تمييز» مع اسم النظام.',
+  assets:'نفس الوثيقة، الختم، قلم التظليل',
+  comp:'الورقة تعبر الإطار قطريًا، الختم في الثلث العلوي.', angle:'منخفض جدًا (raking) يُظهر ملمس الورق.',
+  cam:'slide جانبي بطيء مع focus pull من الختم إلى البند ٣.', obj:'ختم بضغطة؛ خط التظليل يُرسم.',
+  type:'«يلزم الرجل بالنفقة» ثم «ويحمي حق المرأة في العمل».', light:'ضوء جانبي مائل يبرز الملمس والحبر.',
+  mat:'حبر ختم، تظليل بطريقة multiply.', tech:'3D + DOF ضيق.',
+  trans:'ارتداد الختم يرفع الكاميرا بسرعة (whip up) إلى اللوحة حيث تسقط ورقة «وش يبون؟».', purpose:'تثبيت الحقائق القانونية مع مصادرها.'},
+ {id:'S3A', t:'الغرس الفكري ١', tc:'00:27–00:31 · 810–930', vo:'طيب وش يبون؟ فيه نظرية اسمها «الغرس الفكري»:',
+  concept:'بطاقة فهرسة مثبتة: «نظرية الغرس الفكري — Cultivation Theory — George Gerbner» وفوقها ملاحظة بالقلم الأحمر «طيب… وش يبون؟». تلفاز قديم في المقدمة خارج التركيز (أصل النظرية).',
+  assets:'Television_01، بطاقة فهرسة (داخلي)، Cork004',
+  comp:'البطاقة في الوسط، التلفاز يقطع أسفل الإطار كطبقة أمامية.', angle:'مواجهة مع عمق.',
+  cam:'push-in ثم rack focus من البطاقة إلى التلفاز.', obj:'الملاحظة تسقط وتتأرجح؛ شاشة التلفاز تومض.',
+  type:'«الغرس الفكري» كبير.', light:'مفتاح بارد على البطاقة + وهج أزرق من التلفاز.',
+  mat:'بطاقة مسطّرة، معدن وبلاستيك التلفاز.', tech:'3D مع parallax أمامي.',
+  trans:'الدخول في شاشة التلفاز؛ مستطيل الشاشة يصبح شاشة جوال ثم يتكاثر (match cut على الشكل).', purpose:'تقديم المفهوم المجرد بمرجع أكاديمي.'},
+ {id:'S3B', t:'الغرس الفكري ٢', tc:'00:31–00:35 · 930–1050', vo:'تكرار نفس الرسالة في المنصات',
+  concept:'شبكة من عشرين جوالًا على المكتب كلها تعرض المنشور نفسه بالصياغة نفسها.',
+  assets:'الجوال الإجرائي ×٢٠، denim_fabric_06',
+  comp:'شبكة منتظمة بعمق؛ جوال واحد في التركيز.', angle:'علوي مائل.',
+  cam:'crane-up بطيء يكشف اتساع الشبكة.', obj:'الشاشات تضيء بالتتابع بنفس الرسالة (إيقاع تكرار).',
+  type:'«نفس الرسالة» مكررة أربع مرات بشفافية متناقصة.', light:'ضوء الشاشات + مفتاح علوي خافت.',
+  mat:'زجاج ومعدن.', tech:'3D instancing + إضاءة متتابعة.',
+  trans:'الكاميرا تنزل؛ بطاقات المنشورات تنفصل عن الشاشات وتسقط في تربة (match على شكل البطاقة).', purpose:'جعل «التكرار» مرئيًا ومحسوسًا.'},
+ {id:'S3C', t:'الغرس الفكري ٣', tc:'00:35–00:39 · 1050–1170', vo:'يخلي الناس يحسبونها هي الواقع، حتى لو كانت غلط.',
+  concept:'أصيص فخار بتربة حقيقية، بطاقات المنشورات مغروسة فيها، وتنمو منها شتلة عليها بطاقة «الواقع؟» مختومة «غلط».',
+  assets:'planter_pot_clay، pine_sapling_small، farm_soil، بطاقات ورقية',
+  comp:'الأصيص يملأ النصف السفلي، الشتلة والبطاقة أعلى.', angle:'مستوى العين فوق حافة الأصيص.',
+  cam:'tilt up مع نمو الشتلة.', obj:'نمو الشتلة إجرائيًا؛ الختم يضرب البطاقة.',
+  type:'«يحسبونها الواقع» ثم «حتى لو كانت غلط».', light:'مفتاح بارد + حافة زرقاء.',
+  mat:'فخار، تربة، أوراق نبات، ورق.', tech:'3D حقيقي + نمو إجرائي.',
+  trans:'التركيز على الختم الأحمر؛ الحبر يملأ الشاشة ويكشف اللوحة (ink wipe).', purpose:'تحويل النظرية إلى صورة واحدة تُتذكر.'},
+ {id:'S4A', t:'الهدف ١', tc:'00:39–00:42 · 1170–1260', vo:'الهدف مو حماية المرأة.',
+  concept:'شريط ورقي «حماية المرأة» مشطوب بعلامة X حمراء، وفوقه «الهدف المُعلن»، وبطاقة حمراء «قراءة تحليلية».',
+  assets:'Paper002، قلم أحمر، بطاقة الوسم (داخلي)',
+  comp:'الشريط في الوسط، الوسم أسفل اليسار.', angle:'مواجهة.', cam:'ثابت مع زووم خفيف.',
+  obj:'علامة X تُرسم بضربتين سريعتين.', type:'«الهدف…» ثم «مو حماية المرأة».',
+  light:'ضوء انتباه ضيق.', mat:'ورق وحبر.', tech:'2.5D.',
+  trans:'pan متصل على الخيط إلى صورة الأب والبنت.', purpose:'فصل «المعلن» عن «القراءة» مع وسم واضح للتفسير.'},
+ {id:'S4B', t:'الهدف ٢ — الفجوة', tc:'00:42–00:45.5 · 1260–1365', vo:'الهدف فجوة بين البنت وأبوها،',
+  concept:'الصورة تتمزق: الأب في قطعة والبنت في أخرى، والخيط الأحمر بين يديهما يُشد حتى تنقطع أليافه، وورقة «فجوة» في الفراغ.',
+  assets:'قصاصة الأب والبنت مقسومة، الخيط مع ألياف متفرقة',
+  comp:'القطعتان تتباعدان أفقيًا، الفجوة في وسط الإطار.', angle:'مواجهة قريبة.',
+  cam:'push-in على الخيط لحظة التمزق ثم تراجع.', obj:'تمزق الورق بحافة ليفية؛ الخيط يتوتر ويتفكك.',
+  type:'«فجوة» كبيرة ثم «بين البنت وأبوها».', light:'ضوء جانبي حاد يبرز الفجوة.',
+  mat:'ورق ممزق، خيط قطني.', tech:'2.5D + تحريك إجرائي للخيط.',
+  trans:'قطعة البنت تنجرف للأسفل والكاميرا تتبعها.', purpose:'الذروة العاطفية للحلقة.'},
+ {id:'S4C', t:'الهدف ٣', tc:'00:45.5–00:49 · 1365–1470', vo:'عشان تتفكك الأسرة وتصير البنت أسهل للاستغلال.',
+  concept:'البنت وحدها في دائرة ضوء، بطاقات «حساب مجهول» تحيط بها وخيوطها تتجمع نحوها، والأب بعيد خارج التركيز.',
+  assets:'قصاصة البنت، بطاقات حسابات مجهولة (أيقونات Tabler)، الخيوط',
+  comp:'البنت في المركز صغيرة، الحسابات حولها كشبكة.', angle:'مواجهة.',
+  cam:'سحب للخلف بطيء يكشف الشبكة.', obj:'البطاقات تقترب، الخيوط تُشد نحو البنت.',
+  type:'«تتفكك الأسرة» أعلى، «أسهل للاستغلال» أسفل.', light:'أضيق إضاءة في الحلقة؛ تعتيم قوي.',
+  mat:'ورق داكن، دبابيس رمادية.', tech:'2.5D + parallax.',
+  trans:'نقطة تجمع الخيوط تصبح وهج إشعار الجوال (match على النمط الشعاعي).', purpose:'إظهار الخطر دون تصوير مباشر مؤذٍ.'},
+ {id:'S5A', t:'دورنا ١', tc:'00:49–00:53.5 · 1470–1605', vo:'وكل رد واقتباس وتفاعل يرفع الهاشتاق ويوصله لناس أكثر،',
+  concept:'جوال على المكتب، ومن المنشور تخرج خيوط حمراء إلى أقراص حسابات ورقية تتوسع على المكتب.',
+  assets:'الجوال، أقراص الحسابات (داخلي)، الخيوط، أيقونات Tabler',
+  comp:'الجوال في الوسط والخيوط شعاعية حتى حواف الإطار.', angle:'علوي.',
+  cam:'crane-up متدرج مع كل تفاعل.', obj:'كل نقرة (رد/اقتباس/إعجاب) تطلق خيطًا وقرصًا جديدًا وعدّادًا يرتفع.',
+  type:'«رد · اقتباس · تفاعل» تظهر مع النقرات، ثم «يوصله لناس أكثر».', light:'مفتاح بارد + وهج الشاشة.',
+  mat:'ورق، خيط، ألمنيوم.', tech:'3D + انتشار إجرائي.',
+  trans:'الخيوط تمتد على المكتب وتقود الكاميرا إلى صينية الشتلات.', purpose:'ربط سلوك المشاهد بالنتيجة.'},
+ {id:'S5B', t:'دورنا ٢', tc:'00:53.5–00:57 · 1605–1710', vo:'وكذا إحنا نساعدهم يغرسون أفكارهم في مجتمعنا.',
+  concept:'صينية شتلات فيها بيوت ورقية صغيرة (المجتمع)، وبطاقات # حمراء تُغرس بجانبها، ومجرفة يدوية، والخيط القادم من الجوال يمر فوقها.',
+  assets:'seeding_tray_01، trowel_01، farm_soil، بيوت ورقية (داخلي)',
+  comp:'الصينية تملأ الإطار بمنظور، المجرفة خارج الإطار يمينًا في البداية.', angle:'علوي مائل ٤٥°.',
+  cam:'dolly فوق الصينية خلية بخلية.', obj:'بطاقات # تُغرس واحدة تلو الأخرى بجانب البيوت.',
+  type:'«نساعدهم يغرسون أفكارهم» ثم «في مجتمعنا».', light:'مفتاح بارد وحافة زرقاء.',
+  mat:'بلاستيك أسود، تربة، ورق.', tech:'3D حقيقي.',
+  trans:'سحب للأعلى والخلف؛ الجوال ينزلق إلى الإطار والصينية تخرج.', purpose:'ربط «دورنا» بفكرة «الغرس» من المشهد الثالث.'},
+ {id:'S5C', t:'الرسالة', tc:'00:57–01:00 · 1710–1800', vo:'لا تتفاعل… لا تساعدهم.',
+  concept:'شريط ورقي أحمر يُلصق على الجوال «لا تتفاعل»، والشاشة تخفت، وفي الخلفية البرواز نفسه بضوء دافئ: الرابط محفوظ.',
+  assets:'الجوال، الشريط الأحمر الممزق، standing_picture_frame_01',
+  comp:'الجوال أسفل، البرواز أعلى خارج التركيز.', angle:'علوي مائل.',
+  cam:'ثبات + rack focus أخير من الشريط إلى البرواز.', obj:'الشريط يُلصق بضغطة؛ الشاشة تطفأ.',
+  type:'«لا تتفاعل…» ثم «لا تساعدهم.» ثابتتان حتى النهاية.', light:'انتقال من البارد إلى الدافئ.',
+  mat:'ورق أحمر، زجاج، خشب.', tech:'3D + طباعة حركية.',
+  trans:'نهاية (أو الانتقال إلى الخاتمة الاختيارية).', purpose:'الدعوة لفعل واضح ونهاية عاطفية إيجابية.'},
+ {id:'END', t:'خاتمة اختيارية', tc:'بانتظار قرارك', vo:'(بلا تعليق)',
+  concept:'على اللوحة نفسها: ورقة «مبادرة جندي على الحدود الرقمية» وورقة «منصة معيار» برمز QR، وقصاصة الأب والبنت مجتمعة.',
+  assets:'رمز QR إلى tamimimpact.com (مولّد محليًا)، Paper002، قصاصة العائلة',
+  comp:'الورقتان في الوسط.', angle:'مواجهة.', cam:'ثبات.', obj:'الورقتان تسقطان وتُثبتان.',
+  type:'داخل الورق فقط.', light:'لمسة كهرماني.', mat:'ورق.', tech:'2.5D.', trans:'—', purpose:'توقيع المبادرة حسب الثيم.'},
+];
+const ASSETS = [
+ ['نماذج ثلاثية الأبعاد — Poly Haven', [
+  ['magnifying_glass_01','https://polyhaven.com/a/magnifying_glass_01','glTF 2K','CC0','H1، S2A','العدسة المكبّرة: رمز التحقيق ونقطة الدخول للوحة','لا تعديل؛ زجاج بانكسار حقيقي'],
+  ['standing_picture_frame_01','https://polyhaven.com/a/standing_picture_frame_01','glTF 2K','CC0','S1C، S5C','برواز صورة الأب والبنت','استبدال الصورة بكولاج الحلقة؛ تخفيف الزجاج'],
+  ['clipboard','https://polyhaven.com/a/clipboard','glTF 2K','CC0','S2A، S2B','حامل وثيقة «الواقع»','لا تعديل'],
+  ['round_spectacles','https://polyhaven.com/a/round_spectacles','glTF 2K','CC0','H1، S1C','نظارة الأب: تفصيل إنساني','لا تعديل'],
+  ['Television_01','https://polyhaven.com/a/Television_01','glTF 2K','CC0','S3A','أصل نظرية الغرس (التلفزيون)','وهج أزرق للشاشة'],
+  ['planter_pot_clay','https://polyhaven.com/a/planter_pot_clay','glTF 2K','CC0','S3C','الأصيص: الغرس حرفيًا','إضافة سطح تربة'],
+  ['pine_sapling_small','https://polyhaven.com/a/pine_sapling_small','glTF 2K','CC0','S3C','الشتلة = الفكرة المغروسة','تصغير ×0.13؛ نمو إجرائي في التحريك'],
+  ['seeding_tray_01','https://polyhaven.com/a/seeding_tray_01','glTF 2K','CC0','S5B','صينية الشتلات = المجتمع','تكبير ×1.4؛ إضافة تربة'],
+  ['trowel_01','https://polyhaven.com/a/trowel_01','glTF 2K','CC0','S5B','أداة الغرس','لا تعديل'],
+  ['Megaphone_01','https://polyhaven.com/a/Megaphone_01','glTF 2K','CC0','بديل S5A','بديل لاستعارة «التضخيم» إن فضّلته','لون رمادي داكن بدل الأحمر'],
+  ['root_cluster_01','https://polyhaven.com/a/root_cluster_01','glTF 2K','CC0','انتقال S5A←S5B','الخيوط تتحول إلى جذور','تصغير كبير وتلوين أحمر'],
+  ['desk_lamp_arm_01','https://polyhaven.com/a/desk_lamp_arm_01','glTF 2K','CC0','محفّز ضوء H1','مصدر الضوء العلوي إن ظهر في الكادر','تغميق الهيكل البرتقالي إلى فحمي'],
+ ]],
+ ['خامات وإضاءة', [
+  ['Cork004','https://ambientcg.com/view?id=Cork004','PBR JPG 2K','CC0','كل مشاهد اللوحة','سطح لوحة التحقيق','تحويل للرمادي وضربه بالكحلي #2c3640'],
+  ['Paper002','https://ambientcg.com/view?id=Paper002','PBR JPG 2K','CC0','كل الورق','الورق الأساسي','تلوين بـ #CBC9BE وخطوط طيّ'],
+  ['Paper005','https://ambientcg.com/view?id=Paper005','PBR JPG 2K','CC0','القصاصات','ورق مقوّى داكن للقصاصات','تلوين رمادي مزرق'],
+  ['Paper003','https://ambientcg.com/view?id=Paper003','PBR JPG 2K','CC0','S3B/S3C (التحريك)','ورق مجعّد للمنشورات المهملة','—'],
+  ['denim_fabric_06','https://polyhaven.com/a/denim_fabric_06','PBR JPG 2K','CC0','مشاهد المكتب','سطح المكتب القماشي الداكن','تغميق وتقليل اللمعان'],
+  ['farm_soil','https://polyhaven.com/a/farm_soil','PBR JPG 2K','CC0','S3C، S5B','التربة','—'],
+  ['studio_kontrast_04','https://polyhaven.com/a/studio_kontrast_04','HDR 2K','CC0','كل المشاهد','انعكاسات الزجاج والمعدن','شدة ٠٫٢–٠٫٣ فقط'],
+  ['monochrome_studio_02','https://polyhaven.com/a/monochrome_studio_02','HDR 2K','CC0','احتياطي','انعكاسات أنعم','—'],
+ ]],
+ ['رسوم وأيقونات وخطوط', [
+  ['icons','https://iconify.design/icon-sets/tabler/','SVG','MIT','S5A، S4C، واجهة المنصة','أيقونات الرد والإعادة والإعجاب والحساب المجهول','تلوين حسب الهوية'],
+  ['Cairo · IBM Plex Sans Arabic · Aref Ruqaa','https://fonts.google.com/','WOFF2','OFL','كل الطباعة','العناوين، النص، الكتابة اليدوية','—'],
+ ]],
+ ['مصنوعة داخليًا لهذه الحلقة', [
+  ['inh-family','','Canvas → ورق مقصوص','own','S1A–S4C، S5C، END','الأب بالثوب والشماغ والعقال يمسك يد بنته','صُنعت لأن صور الأشخاص الحقيقيين تطرح مسألة الموافقة، خاصة مع طفلة، ولا يوجد أصل مجاني بزي سعودي دقيق'],
+  ['inh-niqab','','Canvas → ورق مقصوص','own','S1A، S2A','امرأة بالنقاب (نصفية)','قصاصة محترمة بلا ملامح'],
+  ['inh-phone','','Three.js إجرائي','own','H1، S3B، S5A، S5C','جوال بإطار ألمنيوم وزجاج وشاشة حية','لا يوجد نموذج جوال CC0 في المصادر المتاحة؛ Sketchfab يتطلب حسابًا وPoly Pizza محجوب'],
+  ['inh-pin','','LatheGeometry','own','كل اللوحات','دبوس معدني','مُنمذج بمقطع دوراني ومادة معدنية'],
+  ['inh-stamp','','Canvas','own','S1B، S2B، S3C','أختام مطاطية بحبر متكتل','—'],
+  ['inh-reticle','','Canvas على شريحة شفافة','own','S1A، S1B','منظار التصويب بالقلم الأحمر','—'],
+  ['inh-cards','','Canvas','own','H2','بطاقات الأدلة ١–٥','—'],
+  ['inh-tag','','Canvas','own','S4A','وسم «قراءة تحليلية»','—'],
+  ['inh-strip','','Canvas','own','S5C','شريط «لا تتفاعل»','—'],
+  ['inh-qr','','PNG (qrcode)','own','END','رمز QR لمنصة معيار','يشير إلى https://tamimimpact.com/'],
+ ]],
+];
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('#strip').innerHTML = SHOTS.map(s => `<a href="#shot-${s.id}"><img src="f/${s.id}.jpg" alt="${esc(s.t)}" loading="lazy"><span>${s.id} · ${esc(s.t)}</span></a>`).join('');
+$('#factList').innerHTML = FACTS.map(([k, tag, q, p]) => `<div class="fact ${k}"><span class="tag">${tag}</span><div><q>${esc(q)}</q><p>${esc(p)}</p></div></div>`).join('');
+const F = [['concept','الفكرة البصرية'],['assets','الأصول'],['comp','التكوين ومواضع العناصر'],['angle','زاوية الكاميرا'],['cam','حركة الكاميرا'],['obj','حركة العناصر'],['type','الطباعة وموضعها'],['light','الإضاءة والظلال'],['mat','الخامات'],['tech','تقنية التحريك'],['trans','الانتقال للقطة التالية'],['purpose','الغرض البصري']];
+$('#shots').innerHTML = SHOTS.map(s => `<article class="shot" id="shot-${s.id}">
+  <figure><img src="f/${s.id}.jpg" alt="إطار ${s.id}" loading="lazy"><figcaption>إطار ثابت مصوّر · 1080×1920</figcaption></figure>
+  <div class="body-col"><div class="shot-head"><span class="shot-id">${s.id}</span><h3>${esc(s.t)}</h3><span class="tc mono">${s.tc}</span></div>
+  <div class="vo">${esc(s.vo)}</div>
+  <dl class="sheet">${F.map(([k, l]) => `<dt>${l}</dt><dd>${esc(s[k])}</dd>`).join('')}</dl></div></article>`).join('');
+$('#assetGroups').innerHTML = ASSETS.map(([g, list]) => `<h3 class="group-h">${g}</h3><div class="assets">${list.map(([n, url, fmt, lic, scene, purpose, mod]) => {
+  const pic = n === 'icons' ? `<div class="ic">${['message-circle','repeat','heart','chart-bar','user-circle'].map(i => `<img src="a/icon-${i}.svg" alt="${i}">`).join('')}</div>`
+    : n.startsWith('Cairo') ? `<div class="ic" style="display:grid;place-items:center;grid-template-columns:1fr;padding:20px"><span style="font-family:var(--display);font-weight:800;font-size:40px">جندي</span><span style="font-family:var(--hand);font-size:34px;color:var(--ink-hand)">وش يبون؟</span></div>`
+    : `<img src="a/${n}.jpg" alt="${esc(n)}" loading="lazy">`;
+  const name = n.startsWith('inh-') ? purpose : n;
+  return `<div class="asset">${pic}<div class="b"><h3>${esc(name)}</h3>
+    <div><span class="lic ${lic === 'own' ? 'own' : ''}">${lic === 'own' ? 'صنع داخلي' : lic}</span> <span class="tc">${esc(fmt)}</span></div>
+    ${url ? `<div class="row"><a href="${url}" target="_blank" rel="noopener">المصدر ↗</a></div>` : ''}
+    <div class="row"><span>المشهد: </span>${esc(scene)}</div>
+    ${n.startsWith('inh-') ? '' : `<div class="row"><span>الغرض: </span>${esc(purpose)}</div>`}
+    <div class="row"><span>${n.startsWith('inh-') ? 'ملاحظة: ' : 'التعديل: '}</span>${esc(mod)}</div></div></div>`;
+}).join('')}</div>`).join('');
+</script>

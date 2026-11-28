@@ -1,0 +1,12 @@
+{
+  "name": "ep03-preproduction",
+  "private": true,
+  "description": "Static storyboard still rig for Episode 03 (no animation).",
+  "dependencies": {
+    "@fontsource/aref-ruqaa": "5.1.0",
+    "@fontsource/cairo": "5.1.0",
+    "@fontsource/ibm-plex-sans-arabic": "5.1.0",
+    "qrcode": "1.5.4",
+    "three": "0.170.0"
+  }
+}
