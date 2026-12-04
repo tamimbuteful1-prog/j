@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلة الذرة — الأفكار القديمة للمادة (3-1)</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-era="map">
+
+<!-- ===== طبقة المؤثرات المحيطة ===== -->
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="vignette" aria-hidden="true"></div>
+
+<!-- ===== الشريط العلوي ===== -->
+<header id="hud">
+  <button class="hud-brand" data-go="map" title="الخريطة الرئيسية (Esc)">
+    <span class="mini-atom" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span><b>رحلة الذرة</b><small>الأفكار القديمة للمادة · 3-1</small></span>
+  </button>
+  <div class="hud-progress" title="التقدم في الدرس">
+    <div class="hp-track"><div class="hp-fill" id="progFill"></div></div>
+    <div class="hp-dots" id="progDots"></div>
+    <span class="hp-label" id="progLabel">0%</span>
+  </div>
+  <nav class="hud-actions">
+    <button class="hbtn" data-go="map" title="الخريطة الرئيسية (Esc)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg><span>الخريطة</span></button>
+    <button class="hbtn" data-go="review" title="المراجعة وجدول المقارنة (R)"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 5v14"/></svg><span>المقارنة</span></button>
+    <button class="hbtn" data-go="quiz" title="الاختبار النهائي (Q)"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><path d="M5 4h14v16H5z"/></svg><span>الاختبار</span></button>
+    <button class="hbtn icon" id="btnHelp" title="اختصارات لوحة المفاتيح (?)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5V14M12 17.5v.01"/></svg></button>
+    <button class="hbtn icon" id="btnFull" title="ملء الشاشة (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </nav>
+</header>
+
+<main id="scenes">
+
+<!-- ============================================================
+     الخريطة الذهنية الرئيسية
+     ============================================================ -->
+<section class="scene active" id="scene-map" data-era="map" aria-label="الخريطة الذهنية الرئيسية">
+  <div class="layer" data-depth="0.15" aria-hidden="true"><div class="nebula n1"></div><div class="nebula n2"></div><div class="nebula n3"></div></div>
+  <div id="mapViewport">
+    <div id="mapWorld">
+      <svg id="mapLinks" aria-hidden="true"></svg>
+      <div id="mapCore">
+        <canvas id="coreAtom" width="520" height="520" aria-hidden="true"></canvas>
+        <h1 class="core-title">الأفكار القديمة للمادة</h1>
+        <p class="core-sub">رحلة عبر الزمن · من الإغريق إلى دالتون وما بعده</p>
+      </div>
+      <!-- العقد تُبنى من content.js -->
+    </div>
+  </div>
+  <div class="map-tools" role="toolbar" aria-label="أدوات الخريطة">
+    <button class="tool" id="zoomIn" title="تكبير (+)">+</button>
+    <button class="tool" id="zoomOut" title="تصغير (−)">−</button>
+    <button class="tool" id="zoomFit" title="ملاءمة (0)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <span class="tool-sep"></span>
+    <button class="tool wide" id="expandAll" title="توسيع جميع الفروع (E)">توسيع الكل</button>
+  </div>
+  <div class="map-hint" id="mapHint">
+    <b>ابدأ الرحلة:</b> اضغط على أي فرع لتدخل عالمه · اسحب لتحريك الخريطة · عجلة الفأرة للتكبير · زر <kbd>+</kbd> بجانب الفرع يعرض معلوماته
+  </div>
+  <div class="map-finale hidden" id="mapFinale">
+    <b>أكملت المحطات السبع!</b> هذه خريطتك للمراجعة — وسّع الفروع، ثم انتقل إلى
+    <button class="link" data-go="review">جدول المقارنة</button> و
+    <button class="link" data-go="quiz">الاختبار (20 درجة)</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     المحطة 1 — الفلاسفة الإغريق
+     ============================================================ -->
+<section class="scene station" id="scene-1" data-era="greek" data-st="1" aria-label="المحطة الأولى: الفلاسفة الإغريق">
+  <div class="backdrop greek-bg">
+    <div class="layer sky" data-depth="0.02"></div>
+    <div class="layer sun" data-depth="0.04"></div>
+    <svg class="layer mountains" data-depth="0.06" viewBox="0 0 1600 400" preserveAspectRatio="none"><path d="M0 330 L120 250 L230 300 L360 190 L470 270 L600 210 L720 290 L860 170 L990 280 L1120 220 L1260 300 L1400 200 L1600 290 L1600 400 L0 400Z"/></svg>
+    <svg class="layer temple" data-depth="0.12" viewBox="0 0 800 420"><use href="#g-temple"/></svg>
+    <svg class="layer olive o-r" data-depth="0.35" viewBox="0 0 300 300"><use href="#g-olive"/></svg>
+    <div class="layer fg-col c-l" data-depth="0.5"></div>
+    <div class="layer fg-col c-r" data-depth="0.5"></div>
+  </div>
+  <div class="station-grid">
+    <aside class="notes" data-notes="1"></aside>
+    <div class="stage">
+      <div class="st-head" data-head="1"></div>
+      <div class="elements-arena" id="elArena">
+        <svg class="square" viewBox="0 0 600 600" aria-hidden="true">
+          <polygon class="sq" points="300,40 560,300 300,560 40,300"/>
+          <g class="qual" data-q="hot"><text x="460" y="150">ساخن</text></g>
+          <g class="qual" data-q="wet"><text x="460" y="470">رطب</text></g>
+          <g class="qual" data-q="cold"><text x="140" y="470">بارد</text></g>
+          <g class="qual" data-q="dry"><text x="140" y="150">جاف</text></g>
+          <line class="edge" data-q="hot" x1="300" y1="40" x2="560" y2="300"/>
+          <line class="edge" data-q="wet" x1="560" y1="300" x2="300" y2="560"/>
+          <line class="edge" data-q="cold" x1="300" y1="560" x2="40" y2="300"/>
+          <line class="edge" data-q="dry" x1="40" y1="300" x2="300" y2="40"/>
+        </svg>
+        <button class="element" data-el="fire" style="--x:50%;--y:6.6%"><canvas width="220" height="220"></canvas><span>النار</span></button>
+        <button class="element" data-el="air" style="--x:93.3%;--y:50%"><canvas width="220" height="220"></canvas><span>الهواء</span></button>
+        <button class="element" data-el="water" style="--x:50%;--y:93.3%"><canvas width="220" height="220"></canvas><span>الماء</span></button>
+        <button class="element" data-el="earth" style="--x:6.6%;--y:50%"><canvas width="220" height="220"></canvas><span>التراب</span></button>
+        <div class="arena-center" id="elCenter">
+          <b>المادة</b>
+          <small>اضغط على أي عنصر</small>
+        </div>
+      </div>
+      <div class="el-card" id="elCard" hidden></div>
+      <div class="stage-actions">
+        <button class="btn gold" id="elTestBtn">اختبر نفسك: خصائص العناصر</button>
+        <span class="caution">⚠ هذا اعتقاد قديم: فكرة العناصر الأربعة <b>غير صحيحة علميًا</b>.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     المحطة 2 — ديموقريطوس
+     ============================================================ -->
+<section class="scene station" id="scene-2" data-era="greek" data-st="2" aria-label="المحطة الثانية: ديموقريطوس">
+  <div class="backdrop greek-bg night">
+    <div class="layer sky" data-depth="0.02"></div>
+    <div class="layer stars-layer" data-depth="0.05"></div>
+    <svg class="layer mountains" data-depth="0.06" viewBox="0 0 1600 400" preserveAspectRatio="none"><path d="M0 320 L180 240 L300 290 L460 200 L600 280 L760 230 L900 300 L1050 210 L1200 280 L1380 230 L1600 300 L1600 400 L0 400Z"/></svg>
+    <svg class="layer temple far" data-depth="0.1" viewBox="0 0 800 420"><use href="#g-temple"/></svg>
+    <div class="layer fg-col c-r" data-depth="0.5"></div>
+  </div>
+  <div class="station-grid">
+    <aside class="notes" data-notes="2"></aside>
+    <div class="stage">
+      <div class="st-head" data-head="2"></div>
+      <div class="demo-layout">
+        <figure class="bust" data-depth-local="1">
+          <img src="assets/img/democritus.webp" alt="تمثال برونزي يُنسب تقليديًا إلى ديموقريطوس" draggable="false">
+          <figcaption><b>ديموقريطوس</b><span>460–370 ق.م</span><small>تمثال برونزي من فيلا البرديات (هركولانيوم) يُنسب تقليديًا إليه، والنسبة غير مؤكدة؛ إذ لا توجد صورة معاصرة له.</small></figcaption>
+        </figure>
+        <div class="split-lab">
+          <div class="sim-banner">محاكاة لفكرة ديموقريطوس التاريخية — <b>وليست تجربة حقيقية لإثباتها</b></div>
+          <div class="split-stage" id="splitStage" tabindex="0" role="button" aria-label="اضغط لتقسيم قطعة المادة">
+            <div class="chunk" id="chunk"></div>
+            <div class="blade" id="blade"></div>
+          </div>
+          <div class="split-meter">
+            <div><span>عدد مرات التقسيم</span><b id="splitCount">0</b></div>
+            <div><span>حجم القطعة</span><b id="splitFrac">1</b></div>
+            <button class="btn" id="splitBtn">قسّم القطعة ✂</button>
+            <button class="btn ghost small" id="splitReset">من جديد</button>
+          </div>
+          <p class="split-msg" id="splitMsg">اضغط مرارًا لتقسيم المادة إلى نصفين... هل يمكن الاستمرار إلى ما لا نهاية؟</p>
+        </div>
+      </div>
+      <div class="void-row">
+        <div class="void-box locked" id="voidBox">
+          <canvas id="voidCanvas" width="640" height="260"></canvas>
+          <div class="void-cap"><b>ذرات تتحرك في الفراغ</b> · أحجام وأشكال مختلفة لأنواع مختلفة من الذرات</div>
+          <div class="lock-msg">🔒 يُفتح بعد الوصول إلى «الأتوموس»</div>
+        </div>
+        <div class="qcard" id="demoQ">
+          <h4>سؤال للتفكير</h4>
+          <p>لماذا كان من الصعب على ديموقريطوس الدفاع عن أفكاره؟</p>
+          <div class="qopts"></div>
+          <div class="qexp" hidden></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     المحطة 3 — أرسطو
+     ============================================================ -->
+<section class="scene station" id="scene-3" data-era="greek" data-st="3" aria-label="المحطة الثالثة: أرسطو">
+  <div class="backdrop greek-bg marble">
+    <div class="layer sky" data-depth="0.02"></div>
+    <div class="layer sun low" data-depth="0.04"></div>
+    <svg class="layer temple" data-depth="0.1" viewBox="0 0 800 420"><use href="#g-temple"/></svg>
+    <div class="layer fg-col c-l" data-depth="0.5"></div>
+  </div>
+  <div class="station-grid">
+    <aside class="notes" data-notes="3"></aside>
+    <div class="stage">
+      <div class="st-head" data-head="3"></div>
+      <div class="duel">
+        <div class="duel-side d-dem">
+          <img class="duel-bust" src="assets/img/democritus.webp" alt="تمثال يُنسب إلى ديموقريطوس" draggable="false">
+          <div class="duel-name"><b>تصور ديموقريطوس</b><small>460–370 ق.م</small></div>
+          <canvas class="duel-world" id="worldDem" width="420" height="300"></canvas>
+          <div class="claim" id="claimDem">اختر محورًا للمقارنة</div>
+        </div>
+        <div class="duel-mid">
+          <div class="vs">مواجهة<br>فكرية</div>
+          <div class="topics" id="duelTopics"></div>
+          <small class="note-mini">مقارنة بين التصورين — لا حوار تاريخي بينهما.</small>
+        </div>
+        <div class="duel-side d-ari">
+          <img class="duel-bust" src="assets/img/aristotle.webp" alt="تمثال أرسطو، نسخة رومانية — قصر ألتمبس، روما" draggable="false">
+          <div class="duel-name"><b>تصور أرسطو</b><small>384–322 ق.م</small></div>
+          <canvas class="duel-world" id="worldAri" width="420" height="300"></canvas>
+          <div class="claim" id="claimAri">اختر محورًا للمقارنة</div>
+        </div>
+      </div>
+      <div class="timeline-gap">
+        <span class="tg-a">ديموقريطوس<br>~370 ق.م</span>
+        <div class="tg-bar"><i id="tgFill"></i><b>أكثر من ألفي سنة قبل أن يعرف العلماء ما يربط الذرات معًا</b></div>
+        <span class="tg-b">دالتون<br>1803م</span>
+      </div>
+      <div class="sorter" id="sorter">
+        <h4>نشاط: صنّف الأفكار <small>اسحب البطاقة إلى صاحبها، أو اضغط البطاقة ثم العمود</small></h4>
+        <div class="sort-pool" id="sortPool"></div>
+        <div class="sort-cols">
+          <div class="sort-col" data-col="0"><h5>ديموقريطوس</h5><div class="drop"></div></div>
+          <div class="sort-col" data-col="1"><h5>أرسطو</h5><div class="drop"></div></div>
+        </div>
+        <div class="sort-res" id="sortRes"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     المحطة 4 — جون دالتون (مختبر أوائل القرن 19)
+     ============================================================ -->
+<section class="scene station" id="scene-4" data-era="lab" data-st="4" aria-label="المحطة الرابعة: جون دالتون">
+  <div class="backdrop lab-bg">
+    <div class="layer wall" data-depth="0.02"></div>
+    <div class="layer window" data-depth="0.06"><i></i><i></i></div>
+    <svg class="layer shelf" data-depth="0.1" viewBox="0 0 900 260"><use href="#g-shelf"/></svg>
+    <div class="layer lamp-glow" data-depth="0.18"></div>
+    <div class="layer desk" data-depth="0.3"></div>
+  </div>
+  <div class="station-grid">
+    <aside class="notes" data-notes="4"></aside>
+    <div class="stage">
+      <div class="st-head" data-head="4"></div>
+      <div class="lab-room" id="labRoom">
+        <button class="obj o-portrait" data-obj="portrait" title="صورة جون دالتون">
+          <span class="frame"><img src="assets/img/dalton.webp" alt="جون دالتون — حفر لتشارلز تيرنر 1834 عن لوحة جيمس لونسديل" draggable="false"></span>
+          <span class="plate">John Dalton · 1766–1844</span>
+        </button>
+        <button class="obj o-chart" data-obj="chart" title="لوحة رموز العناصر">
+          <span class="frame light"><img src="assets/img/dalton-elements.webp" alt="لوحة دالتون لرموز العناصر" draggable="false"></span>
+          <span class="plate">رموز العناصر</span>
+        </button>
+        <button class="obj o-flasks" data-obj="flasks" title="أدوات التفاعلات"><svg viewBox="0 0 260 200"><use href="#g-flasks"/></svg></button>
+        <button class="obj o-balance" data-obj="balance" title="الميزان"><svg viewBox="0 0 240 200"><use href="#g-balance"/></svg></button>
+        <button class="obj o-notebook" data-obj="notebook" title="دفتر الملاحظات">
+          <span class="nb-page">
+            <i>Exp. 27 — oxygen &amp; azote</i><i>wt. 7 : 5</i><i>ratio 1 : 1</i><i>Exp. 28 …</i>
+          </span>
+        </button>
+        <button class="obj o-book" data-obj="book" title="كتاب نظام جديد للفلسفة الكيميائية">
+          <span class="book3d"><span class="cover"><b>A NEW SYSTEM</b><small>OF</small><b>CHEMICAL PHILOSOPHY</b><small>JOHN DALTON · 1808</small></span><span class="spine"></span><span class="pages"></span></span>
+        </button>
+        <div class="year-stamp">1803</div>
+      </div>
+      <div class="inspect" id="inspect" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     المحطة 5 — نظرية دالتون الذرية (6 تجارب)
+     ============================================================ -->
+<section class="scene station" id="scene-5" data-era="lab" data-st="5" aria-label="المحطة الخامسة: نظرية دالتون الذرية">
+  <div class="backdrop lab-bg dim">
+    <div class="layer wall" data-depth="0.02"></div>
+    <svg class="layer shelf" data-depth="0.08" viewBox="0 0 900 260"><use href="#g-shelf"/></svg>
+    <div class="layer lamp-glow" data-depth="0.18"></div>
+  </div>
+  <div class="station-grid">
+    <aside class="notes" data-notes="5"></aside>
+    <div class="stage">
+      <div class="st-head" data-head="5"></div>
+      <div class="exp-tabs" id="expTabs" role="tablist"></div>
+      <div class="exp-bench">
+        <!-- 1 -->
+        <div class="exp" data-exp="1">
+          <div class="exp-body zoom-exp">
+            <canvas id="zoomCanvas" width="720" height="380"></canvas>
+            <div class="zoom-ctrl">
+              <span>عين مجردة</span>
+              <input type="range" id="zoomRange" min="0" max="100" value="0" aria-label="درجة التكبير">
+              <span>تكبير هائل</span>
+              <b id="zoomLabel">×1</b>
+            </div>
+          </div>
+        </div>
+        <!-- 2 -->
+        <div class="exp" data-exp="2">
+          <div class="exp-body smash-exp">
+            <div class="smash-stage" id="smashStage">
+              <div class="d-atom" id="dAtom"></div>
+              <div class="hammer" id="hammer"></div>
+              <div class="flame-ring" id="flameRing"></div>
+            </div>
+            <div class="smash-ctrl">
+              <button class="btn" id="smashBtn">حاول تقسيم الذرة 🔨</button>
+              <button class="btn" id="burnBtn">حاول إفناء الذرة 🔥</button>
+              <p id="smashMsg">نموذج دالتون: كرة صلبة مصمتة. جرّب بنفسك.</p>
+            </div>
+          </div>
+        </div>
+        <!-- 3 + 4 -->
+        <div class="exp" data-exp="3">
+          <div class="exp-body cmp-exp">
+            <div class="cmp-field" id="cmpField3"></div>
+            <div class="cmp-panel" id="cmpPanel3"><p>اضغط على ذرتين للمقارنة بينهما بأداة القياس.</p></div>
+          </div>
+        </div>
+        <div class="exp" data-exp="4">
+          <div class="exp-body cmp-exp">
+            <div class="cmp-field two" id="cmpField4"></div>
+            <div class="cmp-panel" id="cmpPanel4"><p>اختر ذرة من العنصر X وذرة من العنصر Y وقارن بينهما.</p></div>
+          </div>
+        </div>
+        <!-- 5 -->
+        <div class="exp" data-exp="5">
+          <div class="exp-body mol-exp">
+            <div class="mol-goals" id="goals5"></div>
+            <div class="mol-lab" id="lab5"><svg class="bonds"></svg></div>
+            <p class="mol-tip">اسحب ذرة وأسقطها بجوار أخرى لتكوين رابطة · اضغط على الرابطة ✂ لفصلها · لا يمكن استخدام جزء من ذرة.</p>
+          </div>
+        </div>
+        <!-- 6 -->
+        <div class="exp" data-exp="6">
+          <div class="exp-body mol-exp">
+            <div class="mol-goals" id="goals6"></div>
+            <div class="mol-lab" id="lab6"><svg class="bonds"></svg></div>
+            <div class="atom-count" id="count6"></div>
+          </div>
+        </div>
+        <div class="fact-reveal" id="expFact"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     المحطة 6 — قانون حفظ الكتلة
+     ============================================================ -->
+<section class="scene station" id="scene-6" data-era="lab" data-st="6" aria-label="المحطة السادسة: قانون حفظ الكتلة">
+  <div class="backdrop lab-bg warm">
+    <div class="layer wall" data-depth="0.02"></div>
+    <div class="layer window" data-depth="0.06"><i></i><i></i></div>
+    <div class="layer lamp-glow" data-depth="0.18"></div>
+    <div class="layer desk" data-depth="0.3"></div>
+  </div>
+  <div class="station-grid">
+    <aside class="notes" data-notes="6"></aside>
+    <div class="stage">
+      <div class="st-head" data-head="6"></div>
+      <div class="sub-tabs" id="massTabs">
+        <button class="on" data-mt="a">مختبر الشكل 3-3</button>
+        <button data-mt="b">تحدي التقويم: 6A + 15B</button>
+      </div>
+      <div class="mass-pane" data-pane="a">
+        <div class="mass-lab">
+          <div class="trays">
+            <div class="tray" data-type="A"><h5>ذرات A <small>كتلة الذرة = 1</small></h5><div class="tray-atoms" id="trayA"></div></div>
+            <div class="tray" data-type="B"><h5>ذرات B <small>كتلة الذرة = 1</small></h5><div class="tray-atoms" id="trayB"></div></div>
+          </div>
+          <div class="balance-wrap">
+            <svg id="beamSvg" viewBox="0 0 600 380" aria-label="ميزان ذو كفتين">
+              <defs>
+                <linearGradient id="brass" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6d48b"/><stop offset=".5" stop-color="#b88a3a"/><stop offset="1" stop-color="#6e4c1b"/></linearGradient>
+                <linearGradient id="woodg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6b3f22"/><stop offset="1" stop-color="#2f1a0d"/></linearGradient>
+              </defs>
+              <rect x="210" y="345" width="180" height="26" rx="6" fill="url(#woodg)"/>
+              <rect x="292" y="90" width="16" height="258" fill="url(#brass)"/>
+              <circle cx="300" cy="88" r="14" fill="url(#brass)"/>
+              <g id="beam">
+                <rect x="80" y="82" width="440" height="12" rx="6" fill="url(#brass)"/>
+                <polygon points="300,70 290,96 310,96" fill="#f6d48b"/>
+                <line id="pointer" x1="300" y1="94" x2="300" y2="190" stroke="#3a2410" stroke-width="3"/>
+              </g>
+              <g id="panL"><line x1="0" y1="0" x2="-70" y2="150" stroke="#c9a25a" stroke-width="2"/><line x1="0" y1="0" x2="70" y2="150" stroke="#c9a25a" stroke-width="2"/><path d="M-95 150 Q0 205 95 150Z" fill="url(#brass)"/></g>
+              <g id="panR"><line x1="0" y1="0" x2="-70" y2="150" stroke="#c9a25a" stroke-width="2"/><line x1="0" y1="0" x2="70" y2="150" stroke="#c9a25a" stroke-width="2"/><path d="M-95 150 Q0 205 95 150Z" fill="url(#brass)"/></g>
+              <path d="M270 200 A40 40 0 0 1 330 200" fill="none" stroke="#6e4c1b" stroke-width="2"/>
+            </svg>
+            <div class="pan-content left" id="panLeft" aria-label="كفة التفاعل (اسقط الذرات هنا)"></div>
+            <div class="pan-content right" id="panRight"></div>
+            <div class="read left"><span>كفة المادة</span><b id="readL">0</b></div>
+            <div class="read right"><span>الأثقال القياسية</span><b id="readR">0</b></div>
+          </div>
+          <div class="mass-ctrl">
+            <div class="weights">
+              <span>الأثقال:</span>
+              <button class="btn small" data-w="-1">− 1</button>
+              <button class="btn small" data-w="1">+ 1</button>
+              <button class="btn small" data-w="4">+ 4</button>
+              <button class="btn small ghost" data-w="0">تصفير</button>
+            </div>
+            <button class="btn gold" id="reactBtn" disabled>أجرِ التفاعل ⚗</button>
+            <button class="btn ghost small" id="massReset">إعادة المختبر</button>
+          </div>
+          <div class="ledger" id="ledger">
+            <div class="lg"><span>كتلة المتفاعلات</span><b id="lgBefore">—</b></div>
+            <div class="lg eq">=</div>
+            <div class="lg"><span>كتلة النواتج</span><b id="lgAfter">—</b></div>
+          </div>
+          <p class="mass-msg" id="massMsg">الخطوة 1: اضغط على الذرات (أو اسحبها) لنقلها إلى كفة التفاعل: 4 ذرات A و8 ذرات B.</p>
+        </div>
+      </div>
+      <div class="mass-pane" data-pane="b" hidden>
+        <div class="challenge">
+          <div class="ch-steps">
+            <div class="ch-step" id="chPredict">
+              <h5>1) توقّع قبل التجربة</h5>
+              <label>كم ذرة B في كل جزيء؟ <input type="number" min="0" max="15" id="pB"></label>
+              <label>كم ذرة B تتبقى دون تفاعل؟ <input type="number" min="0" max="15" id="pLeft"></label>
+              <small>يمكنك ترك التوقع فارغًا والتجربة مباشرة.</small>
+            </div>
+            <div class="ch-step">
+              <h5>2) كوّن 6 جزيئات <u>متطابقة</u></h5>
+              <p>كل جزيء فيه ذرة A. اضغط على الجزيء لإضافة ذرة B من المخزن، واضغط على ذرة B داخله لإرجاعها. أو استخدم الزرين.</p>
+              <div class="ch-btns"><button class="btn small" id="chAddRound">أضف B لكل جزيء</button><button class="btn small ghost" id="chReset">إعادة</button></div>
+            </div>
+          </div>
+          <div class="ch-board">
+            <div class="ch-store"><h5>مخزن B <b id="chStoreN">15</b></h5><div class="tray-atoms" id="chStore"></div></div>
+            <div class="ch-mols" id="chMols"></div>
+          </div>
+          <div class="ch-footer">
+            <button class="btn gold" id="chCheck">تحقّق من النتيجة</button>
+            <div class="ch-result" id="chResult"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     المحطة 7 — تصحيح النظرية الذرية
+     ============================================================ -->
+<section class="scene station" id="scene-7" data-era="modern" data-st="7" aria-label="المحطة السابعة: تصحيح النظرية الذرية">
+  <div class="backdrop modern-bg">
+    <div class="layer grid" data-depth="0.04"></div>
+    <div class="layer glow g1" data-depth="0.1"></div>
+    <div class="layer glow g2" data-depth="0.16"></div>
+  </div>
+  <div class="station-grid">
+    <aside class="notes" data-notes="7"></aside>
+    <div class="stage">
+      <div class="st-head" data-head="7"></div>
+      <div class="sub-tabs" id="corrTabs">
+        <button class="on" data-ct="a">من نموذج دالتون إلى نموذج أحدث</button>
+        <button data-ct="b">الخطآن</button>
+        <button data-ct="c">ما النظرية العلمية؟</button>
+      </div>
+      <div class="corr-pane" data-pane="a">
+        <div class="morph">
+          <canvas id="morphCanvas" width="640" height="420"></canvas>
+          <div class="morph-labels">
+            <div class="ml l1"><b>نموذج دالتون التاريخي (1803)</b><span>كرة صلبة مصمتة لا تتجزأ</span></div>
+            <div class="ml l2"><b>نموذج أحدث (مبسّط)</b><span>الذرة تتكون من جسيمات ذرية أصغر</span></div>
+          </div>
+          <div class="morph-ctrl">
+            <span>1803</span><input type="range" id="morphRange" min="0" max="100" value="0" aria-label="الانتقال بين النموذجين"><span>لاحقًا</span>
+            <button class="btn small" id="morphPlay">تشغيل الانتقال ▶</button>
+          </div>
+          <p class="oos">ملاحظة: تفاصيل النموذج الأحدث (النواة والإلكترونات) خارج نطاق هذا الدرس، وتظهر هنا رسمًا توضيحيًا مبسّطًا فقط.</p>
+        </div>
+      </div>
+      <div class="corr-pane" data-pane="b" hidden>
+        <div class="errors">
+          <button class="flip" data-err="1">
+            <span class="f front"><em>الخطأ 1</em><b>اعتقد دالتون:</b>الذرات لا يمكن تجزئتها.<i>اضغط لكشف ما اتضح لاحقًا ↻</i></span>
+            <span class="f back"><em>ما اتضح لاحقًا</em><b>الذرات تتكون من جسيمات ذرية</b>فهي قابلة للتجزئة إلى جسيمات أصغر.<span class="mini-split"><i></i><i></i><i></i></span></span>
+          </button>
+          <button class="flip" data-err="2">
+            <span class="f front"><em>الخطأ 2</em><b>اعتقد دالتون:</b>ذرات العنصر الواحد متطابقة في الكتلة.<i>اضغط لكشف ما اتضح لاحقًا ↻</i></span>
+            <span class="f back"><em>ما اتضح لاحقًا</em><b>قد تختلف قليلًا في كتلتها</b>ذرتان من العنصر نفسه على الميزان:<span class="mini-scale"><i class="beam"></i><i class="a1"></i><i class="a2"></i></span></span>
+          </button>
+        </div>
+      </div>
+      <div class="corr-pane" data-pane="c" hidden>
+        <div class="cycle">
+          <svg id="cycleSvg" viewBox="0 0 520 520" aria-hidden="true">
+            <circle cx="260" cy="260" r="180" class="ring"/>
+            <path class="arc" id="cycleArc" d="M260 80 A180 180 0 1 1 259.9 80"/>
+          </svg>
+          <button class="cnode" data-c="0" style="--a:-90deg">تجارب عديدة</button>
+          <button class="cnode" data-c="1" style="--a:0deg">نظرية<br><small>تفسير مدعوم</small></button>
+          <button class="cnode" data-c="2" style="--a:90deg">تنبؤات صحيحة</button>
+          <button class="cnode" data-c="3" style="--a:180deg">بيانات جديدة<br><small>← تعديل</small></button>
+          <div class="cycle-center" id="cycleCenter"><b>النظرية العلمية</b><span>اضغط على مراحل الدورة بالترتيب</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     المراجعة — جدول المقارنة
+     ============================================================ -->
+<section class="scene" id="scene-review" data-era="review" aria-label="المراجعة وجدول المقارنة">
+  <div class="backdrop review-bg"><div class="layer paper" data-depth="0.03"></div></div>
+  <div class="review-wrap">
+    <header class="rv-head">
+      <h2>جدول المقارنة: ديموقريطوس · أرسطو · دالتون</h2>
+      <div class="rv-tools">
+        <label class="switch"><input type="checkbox" id="rvHide"><span></span>وضع الحفظ (إخفاء الإجابات)</label>
+        <button class="btn small" id="rvReveal">إظهار الكل</button>
+        <button class="btn small" id="rvCopy">نسخ الجدول</button>
+        <button class="btn small ghost" data-go="map" id="rvMap">العودة للخريطة الموسّعة</button>
+      </div>
+    </header>
+    <div class="rv-table-wrap"><table class="rv-table" id="rvTable"></table></div>
+    <div class="rv-summary">
+      <h3>الملخص الكامل للدرس <button class="btn small" id="sumCopy">نسخ الملخص</button></h3>
+      <div class="sum-grid selectable" id="sumGrid"></div>
+    </div>
+    <div class="credits">
+      <h4>مصادر الصور والموارد</h4>
+      <ul id="creditList"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     الاختبار
+     ============================================================ -->
+<section class="scene" id="scene-quiz" data-era="quiz" aria-label="الاختبار النهائي">
+  <div class="backdrop quiz-bg"><div class="layer paper" data-depth="0.03"></div></div>
+  <div class="quiz-wrap" id="quizWrap"></div>
+</section>
+
+</main>
+
+<!-- نوافذ مساعدة -->
+<div class="viewer" id="viewer" hidden>
+  <div class="v-bar"><b id="vTitle"></b><span>عجلة الفأرة أو الأزرار للتكبير · اسحب للتحريك</span>
+    <button class="tool" id="vIn">+</button><button class="tool" id="vOut">−</button><button class="tool wide" id="vClose">إغلاق ✕</button></div>
+  <div class="v-stage" id="vStage"><img id="vImg" alt="" draggable="false"></div>
+  <div class="v-cap" id="vCap"></div>
+</div>
+
+<div class="modal" id="helpModal" hidden>
+  <div class="modal-card">
+    <h3>اختصارات لوحة المفاتيح</h3>
+    <table class="keys">
+      <tr><td><kbd>1</kbd>–<kbd>7</kbd></td><td>الدخول إلى المحطة</td></tr>
+      <tr><td><kbd>←</kbd></td><td>المحطة التالية (داخل المحطات)</td></tr>
+      <tr><td><kbd>→</kbd></td><td>المحطة السابقة</td></tr>
+      <tr><td><kbd>Esc</kbd> / <kbd>M</kbd></td><td>العودة إلى الخريطة الرئيسية</td></tr>
+      <tr><td><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></td><td>تحريك الخريطة</td></tr>
+      <tr><td><kbd>+</kbd> / <kbd>−</kbd> / <kbd>0</kbd></td><td>تكبير / تصغير / ملاءمة الخريطة</td></tr>
+      <tr><td><kbd>E</kbd></td><td>توسيع جميع الفروع أو طيّها</td></tr>
+      <tr><td><kbd>R</kbd> / <kbd>Q</kbd></td><td>جدول المقارنة / الاختبار</td></tr>
+      <tr><td><kbd>F</kbd></td><td>ملء الشاشة</td></tr>
+      <tr><td><kbd>Tab</kbd> + <kbd>Enter</kbd></td><td>التنقل بين الأزرار وتفعيلها</td></tr>
+    </table>
+    <p class="muted">يُحفظ تقدّمك تلقائيًا في هذا المتصفح.</p>
+    <div class="modal-btns"><button class="btn" id="helpClose">حسنًا</button><button class="btn ghost small" id="resetAll">مسح التقدم والبدء من جديد</button></div>
+  </div>
+</div>
+
+<div id="timewarp" aria-hidden="true"><div class="tw-streaks"></div><div class="tw-year" id="twYear"></div><div class="tw-label" id="twLabel"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- رسومات SVG مشتركة -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="marbleG" x1="0" x2="1"><stop offset="0" stop-color="#bfa98a"/><stop offset=".45" stop-color="#f3e6cf"/><stop offset="1" stop-color="#9c8467"/></linearGradient>
+    <linearGradient id="glassG" x1="0" x2="1"><stop offset="0" stop-color="#bfe6ff" stop-opacity=".25"/><stop offset=".3" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#9ccbe8" stop-opacity=".2"/></linearGradient>
+    <linearGradient id="liqG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7fe3c0"/><stop offset="1" stop-color="#1d8a6e"/></linearGradient>
+    <linearGradient id="liqR" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff9a7a"/><stop offset="1" stop-color="#a3301b"/></linearGradient>
+    <linearGradient id="brass2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6d48b"/><stop offset=".5" stop-color="#b88a3a"/><stop offset="1" stop-color="#6e4c1b"/></linearGradient>
+
+    <g id="g-temple">
+      <polygon points="40,120 400,20 760,120" fill="url(#marbleG)"/>
+      <polygon points="90,112 400,36 710,112" fill="#8a7458" opacity=".45"/>
+      <rect x="40" y="120" width="720" height="26" fill="url(#marbleG)"/>
+      <rect x="40" y="146" width="720" height="8" fill="#7d6a52" opacity=".5"/>
+      <g fill="url(#marbleG)">
+        <rect x="70" y="154" width="44" height="220"/><rect x="160" y="154" width="44" height="220"/><rect x="250" y="154" width="44" height="220"/><rect x="340" y="154" width="44" height="220"/>
+        <rect x="416" y="154" width="44" height="220"/><rect x="506" y="154" width="44" height="220"/><rect x="596" y="154" width="44" height="220"/><rect x="686" y="154" width="44" height="220"/>
+      </g>
+      <g stroke="#8a7458" stroke-opacity=".35" stroke-width="2">
+        <path d="M84 156v216M100 156v216M174 156v216M190 156v216M264 156v216M280 156v216M354 156v216M370 156v216M430 156v216M446 156v216M520 156v216M536 156v216M610 156v216M626 156v216M700 156v216M716 156v216"/>
+      </g>
+      <rect x="20" y="374" width="760" height="18" fill="url(#marbleG)"/>
+      <rect x="0" y="392" width="800" height="28" fill="url(#marbleG)"/>
+    </g>
+
+    <g id="g-olive">
+      <path d="M290 10 C200 60 120 140 20 290" stroke="#3b3a1e" stroke-width="6" fill="none"/>
+      <g fill="#58653a">
+        <ellipse cx="240" cy="50" rx="34" ry="10" transform="rotate(-30 240 50)"/><ellipse cx="205" cy="92" rx="34" ry="10" transform="rotate(20 205 92)"/>
+        <ellipse cx="170" cy="120" rx="34" ry="10" transform="rotate(-40 170 120)"/><ellipse cx="140" cy="160" rx="34" ry="10" transform="rotate(15 140 160)"/>
+        <ellipse cx="100" cy="190" rx="34" ry="10" transform="rotate(-50 100 190)"/><ellipse cx="80" cy="230" rx="34" ry="10" transform="rotate(10 80 230)"/>
+      </g>
+      <g fill="#2d311a"><circle cx="190" cy="110" r="7"/><circle cx="120" cy="178" r="7"/></g>
+    </g>
+
+    <g id="g-shelf">
+      <rect x="0" y="150" width="900" height="14" fill="#3a2212"/>
+      <rect x="0" y="164" width="900" height="6" fill="#1c0f07"/>
+      <g opacity=".95">
+        <path d="M60 150 V95 a10 10 0 0 1 10-10 h0 a10 10 0 0 1 10 10 V150Z" fill="url(#glassG)" stroke="#d8eefc" stroke-opacity=".5"/>
+        <path d="M130 150 L150 100 V70 h16 V100 L186 150Z" fill="url(#glassG)" stroke="#d8eefc" stroke-opacity=".5"/>
+        <path d="M137 150 L150 118 h16 L179 150Z" fill="url(#liqG)" opacity=".8"/>
+        <circle cx="260" cy="120" r="30" fill="url(#glassG)" stroke="#d8eefc" stroke-opacity=".5"/><rect x="252" y="60" width="16" height="34" fill="url(#glassG)"/>
+        <path d="M236 128 a30 30 0 0 0 48 0Z" fill="url(#liqR)" opacity=".8"/>
+        <rect x="330" y="80" width="40" height="70" rx="6" fill="#5a3a1c"/><rect x="336" y="70" width="28" height="12" fill="#2a180a"/>
+        <rect x="390" y="96" width="34" height="54" rx="5" fill="#2e4a3d"/><rect x="394" y="88" width="26" height="10" fill="#1b2a23"/>
+        <path d="M470 150 V110 q0-20 30-20 h70 q20 0 30 -20" stroke="#d8eefc" stroke-opacity=".55" stroke-width="6" fill="none"/>
+        <circle cx="490" cy="125" r="26" fill="url(#glassG)" stroke="#d8eefc" stroke-opacity=".5"/>
+        <rect x="640" y="60" width="18" height="90" fill="#6b4524"/><rect x="662" y="70" width="14" height="80" fill="#8a2f1f"/><rect x="680" y="56" width="20" height="94" fill="#2f3a52"/><rect x="704" y="66" width="16" height="84" fill="#5d5132"/><rect x="724" y="62" width="22" height="88" fill="#3c2516"/>
+        <path d="M800 150 L815 112 V84 h12 V112 L842 150Z" fill="url(#glassG)" stroke="#d8eefc" stroke-opacity=".5"/>
+      </g>
+    </g>
+
+    <g id="g-flasks">
+      <rect x="10" y="182" width="240" height="10" rx="3" fill="#2a170b"/>
+      <path d="M40 182 L70 110 V60 h22 V110 L122 182Z" fill="url(#glassG)" stroke="#e3f3ff" stroke-opacity=".7" stroke-width="2"/>
+      <path d="M50 182 L72 132 h18 L112 182Z" fill="url(#liqG)" opacity=".85"/>
+      <circle cx="180" cy="140" r="38" fill="url(#glassG)" stroke="#e3f3ff" stroke-opacity=".7" stroke-width="2"/>
+      <path d="M146 152 a38 38 0 0 0 68 0Z" fill="url(#liqR)" opacity=".85"/>
+      <path d="M198 106 Q230 40 250 30" stroke="#e3f3ff" stroke-opacity=".7" stroke-width="7" fill="none"/>
+      <rect x="168" y="178" width="24" height="6" fill="#5a3a1c"/>
+      <g class="bubbles" fill="#e9fff7"><circle cx="78" cy="160" r="3"/><circle cx="88" cy="170" r="2"/><circle cx="175" cy="160" r="3"/><circle cx="190" cy="168" r="2"/></g>
+    </g>
+
+    <g id="g-balance">
+      <rect x="70" y="180" width="100" height="14" rx="4" fill="#3a2212"/>
+      <rect x="114" y="50" width="12" height="132" fill="url(#brass2)"/>
+      <rect x="30" y="46" width="180" height="8" rx="4" fill="url(#brass2)"/>
+      <circle cx="120" cy="48" r="9" fill="url(#brass2)"/>
+      <path d="M34 54 L14 120 M34 54 L54 120 M206 54 L186 120 M206 54 L226 120" stroke="#c9a25a" stroke-width="2"/>
+      <path d="M4 120 Q34 140 64 120Z M176 120 Q206 140 236 120Z" fill="url(#brass2)"/>
+      <rect x="196" y="104" width="20" height="14" fill="#8a6a2a"/><rect x="200" y="96" width="12" height="9" fill="#a8843a"/>
+    </g>
+  </defs>
+</svg>
+
+<script src="assets/js/gsap.min.js"></script>
+<script src="js/content.js"></script>
+<script src="js/core.js"></script>
+<script src="js/map.js"></script>
+<script src="js/stations.js"></script>
+<script src="js/labs.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
